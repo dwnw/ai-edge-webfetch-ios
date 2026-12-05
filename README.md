@@ -132,12 +132,9 @@ different model. We recommend Gemma 4 E2B/E4B for tool calling.
 
 ## Build an unsigned IPA in CI
 
-The workflow definition is included at `ci/build-unsigned-ipa.yml`. GitHub
-requires the **Workflows** permission to write to `.github/workflows/`, so the
-initial push could not activate it. Move it into `.github/workflows/` after
-granting that permission, or use a token that has it.
+The workflow is defined at `.github/workflows/build-unsigned-ipa.yml`.
 
-The workflow runs on `macos-15`, installs XcodeGen, resolves Swift packages,
+It runs on `macos-15`, installs XcodeGen, resolves Swift packages,
 builds with code signing disabled, and packages:
 
 ```text
