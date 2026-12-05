@@ -1,7 +1,10 @@
 import Combine
 import LiteRTLM
 import SwiftUI
+
+#if canImport(WebFetchTool)
 import WebFetchTool
+#endif
 
 /// Minimal SwiftUI integration showing LiteRT-LM calling the native `webfetch`
 /// tool. Drop this file into an app target that links LiteRTLM and WebFetchTool.
