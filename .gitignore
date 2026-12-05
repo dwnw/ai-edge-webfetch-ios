@@ -1,0 +1,21 @@
+.DS_Store
+
+# Xcode
+build/
+DerivedData/
+Payload/
+*.ipa
+*.xcarchive
+*.xcuserstate
+xcuserdata/
+*.xcodeproj/
+*.xcworkspace/
+!*.xcodeproj/project.pbxproj
+
+# SwiftPM
+.build/
+.swiftpm/
+Package.resolved
+
+# Logs
+*.log
