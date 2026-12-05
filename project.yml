@@ -15,8 +15,9 @@ packages:
   LiteRT-LM:
     url: https://github.com/google-ai-edge/LiteRT-LM.git
     from: 0.20.0
-  WebFetchTool:
-    path: .
+  SwiftSoup:
+    url: https://github.com/scinfu/SwiftSoup.git
+    exactVersion: 2.8.8
 targets:
   WebFetchDemo:
     type: application
@@ -25,6 +26,7 @@ targets:
       - path: App
         excludes:
           - Info.plist
+      - path: Sources
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.dwnw.webfetchdemo
@@ -45,8 +47,8 @@ targets:
     dependencies:
       - package: LiteRT-LM
         product: LiteRTLM
-      - package: WebFetchTool
-        product: WebFetchTool
+      - package: SwiftSoup
+        product: SwiftSoup
 schemes:
   WebFetchDemo:
     build:

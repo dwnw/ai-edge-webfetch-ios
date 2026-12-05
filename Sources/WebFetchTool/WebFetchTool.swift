@@ -1,6 +1,9 @@
 import Foundation
 import LiteRTLM
+
+#if canImport(WebFetchCore)
 import WebFetchCore
+#endif
 
 /// An OpenCode-style `webfetch` tool for LiteRT-LM.
 ///

@@ -17,7 +17,8 @@ Swift tool, and the tool fetches and extracts the page.
 - `Sources/WebFetchCore` — native fetch, HTML extraction, Markdown conversion,
   redirect handling, caching, and URL safety
 - `App/` — a minimal SwiftUI chat demo
-- `project.yml` — XcodeGen project definition
+- `project.yml` — XcodeGen project definition. The demo target compiles the
+  package sources directly so CI does not depend on local-package resolution.
 - `.github/workflows/build-unsigned-ipa.yml` — macOS CI that produces
   `WebFetchDemo-unsigned.ipa`
 
