@@ -175,7 +175,7 @@ public actor WebFetchService {
 
   private func decode(data: Data, response: HTTPURLResponse) throws -> String {
     if let charset = response.textEncodingName,
-      let encoding = String.Encoding(ianaName: charset),
+      let encoding = String.Encoding(webFetchIANAName: charset),
       let text = String(data: data, encoding: encoding)
     {
       return text
@@ -272,8 +272,8 @@ private final class RedirectGuard: NSObject, URLSessionTaskDelegate, @unchecked 
 }
 
 private extension String.Encoding {
-  init?(ianaName: String) {
-    switch ianaName.trimmingCharacters(in: .whitespacesAndNewlines).lowercased() {
+  init?(webFetchIANAName: String) {
+    switch webFetchIANAName.trimmingCharacters(in: .whitespacesAndNewlines).lowercased() {
     case "utf-8", "utf8":
       self = .utf8
     case "us-ascii", "ascii":
