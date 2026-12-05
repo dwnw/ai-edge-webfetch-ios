@@ -1,10 +1,5 @@
 import Foundation
 
-private let defaultWebFetchUserAgent =
-  "Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) "
-  + "AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 "
-  + "Mobile/15E148 Safari/604.1"
-
 /// Native URLSession-based web fetcher.
 ///
 /// This is intentionally not a browser. It sends a normal HTTPS request, follows
@@ -28,7 +23,7 @@ public actor WebFetchService {
   private var cache: [String: CacheEntry] = [:]
 
   public init(
-    userAgent: String = defaultWebFetchUserAgent,
+    userAgent: String? = nil,
     cacheTTL: TimeInterval = 15 * 60,
     maxCacheEntries: Int = 32,
     maxResponseBytes: Int64 = 5_000_000
@@ -49,7 +44,7 @@ public actor WebFetchService {
       delegate: redirectGuard,
       delegateQueue: nil
     )
-    self.userAgent = userAgent
+    self.userAgent = userAgent ?? WebFetchService.defaultUserAgent
     self.cacheTTL = cacheTTL
     self.maxCacheEntries = maxCacheEntries
     self.maxResponseBytes = maxResponseBytes
@@ -246,7 +241,10 @@ public actor WebFetchService {
     }
   }
 
-  public static let defaultUserAgent = defaultWebFetchUserAgent
+  public static let defaultUserAgent =
+    "Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) "
+    + "AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 "
+    + "Mobile/15E148 Safari/604.1"
 }
 
 private final class RedirectGuard: NSObject, URLSessionTaskDelegate, @unchecked Sendable {
